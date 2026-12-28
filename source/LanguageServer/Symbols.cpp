@@ -110,7 +110,7 @@ public:
 					break;
 				}
 			}
-		}S
+		}
 		for (const Comment& comment : file.Comments) {
 			CommentAt[comment.EndLine] = &comment;
 		}

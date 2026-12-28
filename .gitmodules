@@ -1,0 +1,3 @@
+[submodule "third_party/hsl"]
+	path = third_party/hsl
+	url = https://github.com/HatchGameEngine/hsl.git

@@ -1667,8 +1667,8 @@ static void CommandBuiltIn() {
 }
 static void CommandAbout() {
 	MessageBoxW(NppInfo.npp,
-		L"HSL 1.0.0\n\nErrors as you type, completion, documentation, and Go to Definition for Hatch Game Engine scripts.\n"
-		L"It runs entirely on your computer.\n\nThe API documentation is from Hatch Game Engine, which is in the public domain.",
+		L"HSL 1.0.0\n\nA plugin to interface with the Hatch Scripting Language.\n"
+		L"This plugin offers warnings/errors as you type, completion, documentation, and Go to Definition.",
 		L"HSL", MB_OK);
 }
 

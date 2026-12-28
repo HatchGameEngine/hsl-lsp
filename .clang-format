@@ -1,0 +1,41 @@
+BasedOnStyle: LLVM
+Language: Cpp
+UseTab: ForContinuationAndIndentation
+TabWidth: 4
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 140
+LineEnding: CRLF
+PointerAlignment: Left
+DerivePointerAlignment: false
+InsertBraces: true
+BreakBeforeBraces: Custom
+BraceWrapping:
+  BeforeElse: true
+  BeforeCatch: true
+AlignAfterOpenBracket: DontAlign
+AlignTrailingComments: Never
+AlignEscapedNewlines: DontAlign
+AllowShortBlocksOnASingleLine: Never
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Empty
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+BinPackParameters: true
+BreakBeforeBinaryOperators: None
+BreakConstructorInitializers: AfterColon
+BreakTemplateDeclarations: Yes
+Cpp11BracedListStyle: true
+FixNamespaceComments: false
+IndentCaseLabels: false
+IndentPPDirectives: None
+KeepEmptyLinesAtTheStartOfBlocks: false
+LambdaBodyIndentation: Signature
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Leave
+SortIncludes: Never
+SpaceAfterTemplateKeyword: true
+AlignOperands: DontAlign

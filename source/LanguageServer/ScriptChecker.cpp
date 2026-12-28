@@ -11,7 +11,8 @@ ScriptChecker::~ScriptChecker() = default;
 
 void ScriptChecker::Start() {
 	ManagerPtr = std::make_unique<hsl::ScriptManager>();
-	// Only the types are known. The values are all different, so that nothing looks like a division by zero.
+	// The real values aren't known via the API, so we make up a different one for each constant
+	// If any *were* 0 here, the compiler would wrongly warn about dividing by zero
 	int value = 1000;
 	for (auto& [name, type] : StandardConstants) {
 		value += 7;

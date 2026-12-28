@@ -341,7 +341,7 @@ Json Server::Initialize(const Json& params) {
 			{"signatureHelpProvider", signatures}, {"hoverProvider", CreateBool(true)}, {"definitionProvider", CreateBool(true)},
 			{"documentSymbolProvider", CreateBool(true)}, {"workspaceSymbolProvider", CreateBool(true)}, {"workspace", workspace}});
 	return CreateObject({{"capabilities", std::move(capabilities)},
-		{"serverInfo", CreateObject({{"name", CreateString("hsl-lsp")}, {"version", CreateString("0.1.0")}})}});
+		{"serverInfo", CreateObject({{"name", CreateString("hsl-lsp")}, {"version", CreateString("1.0.0")}})}});
 }
 void Server::ApplySettings(const Json* settings) {
 	if (!settings) {

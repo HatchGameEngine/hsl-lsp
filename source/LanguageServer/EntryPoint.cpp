@@ -1,6 +1,6 @@
+#include <HSL/HSL.h>
 #include <LanguageServer/EngineAPI.h>
 #include <LanguageServer/Server.h>
-#include <Main.h>
 
 #include <condition_variable>
 #include <cstdio>
@@ -104,7 +104,7 @@ int main(int argc, char* argv[]) {
 	_setmode(_fileno(stdin), _O_BINARY);
 	_setmode(_fileno(stdout), _O_BINARY);
 #endif
-	hsl::InitSubsystems();
+	hsl::Init();
 	int result;
 	{
 		lsp::Server server(std::string((const char*)HSL_API, HSL_API_SIZE), SendToEditor);

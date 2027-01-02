@@ -25,6 +25,7 @@ On Windows with Visual Studio, `cmake -B build` makes `build/hsl-lsp.slnx`, whic
 | --- | --- |
 | `build/Release/hsl-lsp.exe` | The language server |
 | `build/Release/hsl-npp` | The Notepad++ plugin, ready to install or share |
+| `editors/vscode/*.vsix` | The VS Code extension, once you build the `vscode-extension` project (needs Node.js) |
 
 ## Keeping up with the engine
 

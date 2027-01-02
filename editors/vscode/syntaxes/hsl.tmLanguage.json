@@ -1,0 +1,109 @@
+{
+	"name": "HSL",
+	"scopeName": "source.hsl",
+	"patterns": [{ "include": "#code" }],
+	"repository": {
+		"code": {
+			"patterns": [
+				{ "include": "#comments" },
+				{ "include": "#strings" },
+				{ "include": "#numbers" },
+				{ "include": "#declarations" },
+				{ "include": "#members" },
+				{ "include": "#keywords" },
+				{ "include": "#names" },
+				{ "include": "#operators" }
+			]
+		},
+		"comments": {
+			"patterns": [
+				{ "name": "comment.block.hsl", "begin": "/\\*", "end": "\\*/" },
+				{ "name": "comment.line.double-slash.hsl", "match": "//.*$" }
+			]
+		},
+		"strings": {
+			"name": "string.quoted.double.hsl", "begin": "\"", "end": "\"",
+			"patterns": [
+				{ "name": "constant.character.escape.hsl", "match": "\\\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[n\"'\\\\])" },
+				{ "name": "invalid.illegal.escape.hsl", "match": "\\\\." }
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{ "name": "constant.numeric.hex.hsl", "match": "\\b0[xX][0-9a-fA-F]*" },
+				{ "name": "constant.numeric.decimal.hsl", "match": "(?<![\\w$])(\\d+(\\.\\d*)?|\\.\\d+)" }
+			]
+		},
+		"declarations": {
+			"patterns": [
+				{
+					"match": "\\b(class)\\s+([A-Za-z_$][\\w$]*)(?:\\s*(\\+))?(?:\\s*(<)\\s*([A-Za-z_$][\\w$]*))?",
+					"captures": {
+						"1": { "name": "storage.type.class.hsl" }, "2": { "name": "entity.name.type.class.hsl" }, "3": { "name": "keyword.operator.hsl" },
+						"4": { "name": "keyword.operator.hsl" }, "5": { "name": "entity.other.inherited-class.hsl" }
+					}
+				},
+				{
+					"match": "\\b(enum)(?:\\s+([A-Za-z_$][\\w$]*))?",
+					"captures": { "1": { "name": "storage.type.enum.hsl" }, "2": { "name": "entity.name.type.enum.hsl" } }
+				},
+				{
+					"match": "\\b(event)\\s+([A-Za-z_$][\\w$]*)",
+					"captures": { "1": { "name": "storage.type.function.hsl" }, "2": { "name": "entity.name.function.hsl" } }
+				},
+				{
+					"match": "\\b(new)\\s+([A-Za-z_$][\\w$]*)(?!\\s*\\.)",
+					"captures": { "1": { "name": "keyword.operator.new.hsl" }, "2": { "name": "entity.name.type.class.hsl" } }
+				},
+				{
+					"match": "\\b(using)\\s+(namespace)\\s+([A-Za-z_$][\\w$]*)",
+					"captures": { "1": { "name": "keyword.control.import.hsl" }, "2": { "name": "keyword.control.import.hsl" }, "3": { "name": "entity.name.namespace.hsl" } }
+				}
+			]
+		},
+		"members": {
+			"patterns": [
+				{
+					"match": "(\\.)\\s*([A-Za-z_$][\\w$]*)(?=\\s*\\()",
+					"captures": { "1": { "name": "punctuation.accessor.hsl" }, "2": { "name": "entity.name.function.member.hsl" } }
+				},
+				{
+					"match": "(\\.)\\s*([A-Z][A-Z0-9_]+)\\b(?![a-z$])",
+					"captures": { "1": { "name": "punctuation.accessor.hsl" }, "2": { "name": "variable.other.constant.property.hsl" } }
+				},
+				{
+					"match": "(\\.)\\s*([A-Za-z_$][\\w$]*)",
+					"captures": { "1": { "name": "punctuation.accessor.hsl" }, "2": { "name": "variable.other.property.hsl" } }
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{ "name": "keyword.control.hsl", "match": "(?<![\\w$])(if|else|switch|case|default|for|foreach|while|do|repeat|with|break|continue|return|breakpoint)(?![\\w$])" },
+				{ "name": "keyword.control.import.hsl", "match": "(?<![\\w$])(import|from|using|namespace)(?![\\w$])" },
+				{ "name": "storage.type.hsl", "match": "(?<![\\w$])(var|const|event|class|enum)(?![\\w$])" },
+				{ "name": "storage.modifier.hsl", "match": "(?<![\\w$])(local|static)(?![\\w$])" },
+				{ "name": "keyword.operator.expression.hsl", "match": "(?<![\\w$])(new|typeof|has|in|as|and|or)(?![\\w$])" },
+				{ "name": "support.function.print.hsl", "match": "(?<![\\w$])print(?![\\w$])" },
+				{ "name": "support.type.hitbox.hsl", "match": "(?<![\\w$])hitbox(?=\\s*\\{)" },
+				{ "name": "constant.language.hsl", "match": "(?<![\\w$])(true|false|null)(?![\\w$])" },
+				{ "name": "variable.language.this.hsl", "match": "(?<![\\w$])(this|super|other|global)(?![\\w$])" }
+			]
+		},
+		"names": {
+			"patterns": [
+				{ "name": "entity.name.function.hsl", "match": "(?<![\\w$])[A-Za-z_$][\\w$]*(?=\\s*\\()" },
+				{ "name": "entity.name.type.class.hsl", "match": "(?<![\\w$])[A-Z][\\w$]*(?=\\s*\\.\\s*[A-Za-z_$])" },
+				{ "name": "variable.other.constant.hsl", "match": "(?<![\\w$])([A-Z][A-Z0-9_]+|(Key|KeyMod|KeyBind|Button|Axis|Controller|Platform|Math|InputDevice|SensorDirection|BlendEquation|BlendFactor|BlendMode|DrawBehavior|DrawMode|FaceCull|FileStream|Filter|FogEquation|GeoBooleanOp|GeoFillRule|InputBind|Persistence|StencilOp|StencilTest|TintMode)_\\w+)(?![\\w$])" },
+				{ "name": "variable.other.hsl", "match": "(?<![\\w$])[A-Za-z_$][\\w$]*" }
+			]
+		},
+		"operators": {
+			"patterns": [
+				{ "name": "keyword.operator.hsl", "match": "<<=|>>=|[-+*/%&|^=!<>]=|\\+\\+|--|&&|\\|\\||<<|>>|[-+*/%&|^=!<>~?:]" },
+				{ "name": "punctuation.terminator.hsl", "match": ";" },
+				{ "name": "punctuation.separator.hsl", "match": "," }
+			]
+		}
+	}
+}

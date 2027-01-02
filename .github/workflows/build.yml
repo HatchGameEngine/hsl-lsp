@@ -26,6 +26,18 @@ jobs:
     - name: Build
       run: cmake --build build --config Release --parallel 4
 
+    - name: Build VS Code extension
+      if: hashFiles('editors/vscode/package.json') != ''
+      run: cmake --build build --config Release --target vscode-extension
+
+    - name: Upload VS Code extension
+      if: hashFiles('editors/vscode/package.json') != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: hsl-vscode-${{ matrix.os }}
+        path: editors/vscode/*.vsix
+        if-no-files-found: error
+
     - name: Upload Notepad++ plugin
       if: startsWith(matrix.os, 'windows')
       uses: actions/upload-artifact@v4

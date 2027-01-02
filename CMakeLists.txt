@@ -55,6 +55,39 @@ if(MSVC)
   target_link_options(hsl-lsp PRIVATE /STACK:67108864)
 endif()
 
+# The VS Code extension
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/editors/vscode)
+  # It runs the server from its bin folder. See editors/README.md.
+  add_custom_command(TARGET hsl-lsp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:hsl-lsp> ${CMAKE_CURRENT_SOURCE_DIR}/editors/vscode/bin/$<TARGET_FILE_NAME:hsl-lsp>
+  )
+
+  # Makes the .vsix file. It isn't part of a normal build since it needs Node.js.
+  if(WIN32)
+    set(NPM npm.cmd)
+    set(VSCE_TARGET win32-x64)
+  else()
+    set(NPM npm)
+    if(APPLE)
+      set(VSCE_TARGET darwin)
+    else()
+      set(VSCE_TARGET linux)
+    endif()
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64")
+      set(VSCE_TARGET ${VSCE_TARGET}-arm64)
+    else()
+      set(VSCE_TARGET ${VSCE_TARGET}-x64)
+    endif()
+  endif()
+  add_custom_target(vscode-extension
+    COMMAND ${NPM} install
+    COMMAND ${NPM} run package -- --target ${VSCE_TARGET} # The server in it only runs there
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/editors/vscode
+    VERBATIM
+  )
+  add_dependencies(vscode-extension hsl-lsp)
+endif()
+
 # The Notepad++ plugin
 if(BUILD_NOTEPAD_PLUGIN)
   set(NPP_SOURCE "editors/notepad++/source")

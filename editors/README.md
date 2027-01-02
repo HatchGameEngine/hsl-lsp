@@ -1,5 +1,15 @@
 # Editor setup
 
+## VS Code
+
+The normal build puts the server in `editors/vscode/bin`. This also packages the extension (needs Node.js):
+
+```
+cmake --build build --config Release --target vscode-extension
+```
+
+Install the `.vsix` file from `editors/vscode` with **Extensions > ... > Install from VSIX**.
+
 ## Notepad++
 
 The normal build makes the plugin on Windows, in `build/Release/hsl-npp`. Copy that folder into Notepad++'s `plugins` folder. See
@@ -28,6 +38,10 @@ file-types = ["hsl"]
 comment-token = "//"
 language-servers = ["hsl-lsp"]
 ```
+
+## Other editors
+
+Any editor with a language server client can use this; the command is `hsl-lsp`, without arguments. The syntax highlighting is separate. `editors/vscode/syntaxes/hsl.tmLanguage.json` is a TextMate grammar which many editors can read.
 
 ## Settings
 

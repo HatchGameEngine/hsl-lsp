@@ -1,0 +1,31 @@
+{
+	"name": "hsl",
+	"displayName": "HSL",
+	"description": "Highlighting, completion, documentation, and compile errors for the Hatch Scripting Language.",
+	"version": "1.0.0",
+	"publisher": "HatchGameEngine",
+	"license": "Unlicense",
+	"engines": { "vscode": "^1.82.0" },
+	"categories": ["Programming Languages", "Linters", "Snippets"],
+	"main": "./extension.js",
+	"activationEvents": ["workspaceContains:**/*.hsl"],
+	"capabilities": { "untrustedWorkspaces": { "supported": true } },
+	"contributes": {
+		"languages": [{ "id": "hsl", "aliases": ["HSL (Hatch)", "hsl"], "extensions": [".hsl"], "configuration": "./language-configuration.json" }],
+		"grammars": [{ "language": "hsl", "scopeName": "source.hsl", "path": "./syntaxes/hsl.tmLanguage.json" }],
+		"configurationDefaults": { "[hsl]": { "editor.wordBasedSuggestions": "off" } },
+		"configuration": {
+			"title": "HSL",
+			"properties": {
+				"hsl.serverPath": { "type": "string", "default": "", "scope": "machine", "description": "The path of hsl-lsp. If it's empty, the one in the extension's bin folder is used, or else the one on your PATH." },
+				"hsl.enginePath": { "type": "string", "default": "", "scope": "machine", "description": "The path of the HatchGameEngine source to read its API from. If it's empty, the API that's built into the server is used." },
+				"hsl.diagnostics.enabled": { "type": "boolean", "default": true, "description": "Show compile errors." },
+				"hsl.diagnostics.warnings": { "type": "boolean", "default": true, "description": "Also show the compiler's warnings, such as unused variables, in open files." },
+				"hsl.diagnostics.checkWorkspace": { "type": "boolean", "default": true, "description": "Show errors for every script in the workspace (including unopened ones)." }
+			}
+		}
+	},
+	"scripts": { "package": "vsce package --allow-missing-repository" },
+	"dependencies": { "vscode-languageclient": "^9.0.1" },
+	"devDependencies": { "@vscode/vsce": "^3.0.0" }
+}
